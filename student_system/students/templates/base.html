@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Academic Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root { --brick: #a41f13; --cream: #faf5f1; --mist: #e0dbd8; --charcoal: #292f36; --taupe: #8f7a6e; --bs-primary: #a41f13; --bs-primary-rgb: 164, 31, 19; }
+        body { background: var(--cream); color: var(--charcoal); }
+        .navbar { background: var(--charcoal); border-bottom: 4px solid var(--brick); }
+        .portal-brand { letter-spacing: -.02em; }
+        .navbar .nav-link { color: #d9e2ec; }
+        .navbar .nav-link:hover, .navbar .nav-link.active { color: #fff; }
+        .page-heading { color: var(--charcoal); }
+        .card { background: #fffdfb; border: 1px solid var(--mist); box-shadow: 0 .5rem 1.5rem rgba(41, 47, 54, .08); }
+        .footer { border-color: var(--mist) !important; color: var(--taupe); font-size: .875rem; }
+        .btn-primary { --bs-btn-bg: var(--brick); --bs-btn-border-color: var(--brick); --bs-btn-hover-bg: #85170e; --bs-btn-hover-border-color: #85170e; --bs-btn-active-bg: #85170e; --bs-btn-active-border-color: #85170e; }
+        .btn-outline-primary { --bs-btn-color: var(--brick); --bs-btn-border-color: var(--brick); --bs-btn-hover-bg: var(--brick); --bs-btn-hover-border-color: var(--brick); }
+        .portal-choice-button { border-radius: .65rem; font-weight: 600; min-width: 11rem; padding: .7rem 1.25rem; }
+        .portal-choice-button i { margin-right: .45rem; }
+        .portal-choice-button-secondary { background: var(--charcoal); border: 1px solid var(--charcoal); color: #fff; }
+        .portal-choice-button-secondary:hover { background: #3c4249; border-color: #3c4249; color: #fff; }
+        .errorlist { color: #b02a37; font-size: .875rem; list-style: none; margin: .35rem 0 0; padding: 0; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold portal-brand" href="{% url 'portal_home' %}">Academic Portal</a>
+        </div>
+    </nav>
+    <main class="container py-5">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container footer border-top py-4 text-center">Academic Portal · Student and teacher records</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>

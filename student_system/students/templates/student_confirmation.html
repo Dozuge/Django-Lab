@@ -1,0 +1,31 @@
+{% extends "student_base.html" %}
+
+{% block title %}Delete student · Academic Portal{% endblock %}
+{% block student_nav_active %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <section class="card text-center">
+            <div class="card-body p-4 p-md-5">
+                <div class="fs-1 mb-3">⚠️</div>
+                <h1 class="h3 fw-bold page-heading">Delete this student?</h1>
+                <p class="text-secondary mt-3">This will permanently remove the following student record.</p>
+
+                <div class="bg-light rounded-3 p-3 my-4">
+                    <strong class="d-block">{{ student.full_name }}</strong>
+                    <span class="text-secondary small">{{ student.student_id }} · {{ student.course }}</span>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                        <a class="btn btn-light" href="{% url 'student_list' %}">Keep student</a>
+                        <button class="btn btn-danger" type="submit">Delete student</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

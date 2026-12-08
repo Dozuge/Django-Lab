@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .choice-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .choice-card:hover { box-shadow: 0 1rem 2rem rgba(41, 47, 54, .14) !important; transform: translateY(-5px); }
+    .choice-icon { align-items: center; background: #e0dbd8; border-radius: 1rem; color: #a41f13; display: inline-flex; font-size: 1.75rem; height: 4rem; justify-content: center; width: 4rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-md-5 text-center">
+    <p class="fw-semibold text-uppercase small mb-2" style="color: #a41f13;">Django CRUD</p>
+    <h1 class="display-5 fw-bold page-heading">Welcome to Academic Portal</h1>
+    <p class="lead text-secondary mx-auto mt-3" style="max-width: 40rem;">Choose a portal to manage academic records.</p>
+
+    <div class="row g-4 justify-content-center mt-3">
+        <div class="col-md-5">
+            <article class="card choice-card h-100 p-4">
+                <div class="card-body">
+                    <div class="choice-icon mb-3" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></div>
+                    <h2 class="h3 fw-bold">Students</h2>
+                    <p class="text-secondary">Create, update, or remove student profiles and year-level information.</p>
+                    <a class="btn btn-primary portal-choice-button" href="{% url 'student_list' %}"><i class="bi bi-people-fill"></i>Manage students</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-5">
+            <article class="card choice-card h-100 p-4">
+                <div class="card-body">
+                    <div class="choice-icon mb-3" aria-hidden="true"><i class="bi bi-person-workspace"></i></div>
+                    <h2 class="h3 fw-bold">Teachers</h2>
+                    <p class="text-secondary">Maintain faculty profiles, departments, and teaching specializations.</p>
+                    <a class="btn portal-choice-button portal-choice-button-secondary" href="{% url 'teacher_list' %}"><i class="bi bi-person-vcard-fill"></i>Manage teachers</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
