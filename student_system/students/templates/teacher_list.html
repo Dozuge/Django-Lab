@@ -3,34 +3,54 @@
 {% block title %}Teachers · Academic Portal{% endblock %}
 {% block teacher_nav_active %}active{% endblock %}
 
+{% block extra_css %}
+<style>
+    .directory-tools { background: #faf5f1; border-bottom: 1px solid var(--portal-mist); }
+    .directory-tools .form-label { color: var(--portal-navy); font-size: .78rem; font-weight: 700; margin-bottom: .35rem; }
+    .directory-tools .form-control, .directory-tools .form-select { min-height: 42px; }
+    .directory-tools .tool-actions { align-items: end; display: flex; gap: .5rem; }
+    @media (max-width: 575.98px) { .directory-tools .tool-actions { align-items: stretch; } .directory-tools .tool-actions .btn { flex: 1; } }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center mb-4">
     <!-- <div>
         <h1 class="h2 fw-bold page-heading mb-1">Teacher directory</h1>
         <p class="text-secondary mb-0">Manage faculty profiles and teaching assignments.</p>
     </div> -->
-    <div class="d-flex flex-column flex-sm-row gap-2 w-100 justify-content-md-end">
-        <form class="d-flex flex-wrap gap-2" method="get" role="search">
-            <label class="visually-hidden" for="teacher-search">Search teachers</label>
-            <input class="form-control" id="teacher-search" name="q" type="search" value="{{ query }}" placeholder="Search teachers" aria-label="Search teachers">
-            <label class="visually-hidden" for="department-filter">Filter by department</label>
-            <select class="form-select" id="department-filter" name="department" aria-label="Filter by department">
-                <option value="">All departments</option>
-                {% for value in departments %}<option value="{{ value }}" {% if department == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
-            </select>
-            <label class="visually-hidden" for="specialization-filter">Filter by specialization</label>
-            <select class="form-select" id="specialization-filter" name="specialization" aria-label="Filter by specialization">
-                <option value="">All specializations</option>
-                {% for value in specializations %}<option value="{{ value }}" {% if specialization == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
-            </select>
-            <button class="btn btn-outline-primary" type="submit">Apply</button>
-            {% if query or department or specialization %}<a class="btn btn-outline-secondary" href="{% url 'teacher_list' %}">Clear</a>{% endif %}
-        </form>
-        <a class="btn btn-primary text-nowrap" href="{% url 'teacher_create' %}">+ Add teacher</a>
-    </div>
+    <a class="btn btn-primary text-nowrap align-self-md-center" href="{% url 'teacher_create' %}">+ Add teacher</a>
 </div>
 
 <section class="card">
+    <div class="card-body directory-tools p-3">
+        <form method="get" role="search">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-lg-5">
+                    <label class="form-label" for="teacher-search">Search teachers</label>
+                    <input class="form-control" id="teacher-search" name="q" type="search" value="{{ query }}" placeholder="Name, teacher ID, department, or email">
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="form-label" for="department-filter">Department</label>
+                    <select class="form-select" id="department-filter" name="department">
+                        <option value="">All departments</option>
+                        {% for value in departments %}<option value="{{ value }}" {% if department == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <label class="form-label" for="specialization-filter">Specialization</label>
+                    <select class="form-select" id="specialization-filter" name="specialization">
+                        <option value="">All specializations</option>
+                        {% for value in specializations %}<option value="{{ value }}" {% if specialization == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 col-lg-2 tool-actions">
+                    <button class="btn btn-primary" type="submit">Apply</button>
+                    {% if query or department or specialization %}<a class="btn btn-outline-secondary" href="{% url 'teacher_list' %}">Clear</a>{% endif %}
+                </div>
+            </div>
+        </form>
+    </div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
