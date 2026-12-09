@@ -10,11 +10,21 @@
         <p class="text-secondary mb-0">Manage faculty profiles and teaching assignments.</p>
     </div> -->
     <div class="d-flex flex-column flex-sm-row gap-2 w-100 justify-content-md-end">
-        <form class="d-flex gap-2" method="get" role="search">
+        <form class="d-flex flex-wrap gap-2" method="get" role="search">
             <label class="visually-hidden" for="teacher-search">Search teachers</label>
             <input class="form-control" id="teacher-search" name="q" type="search" value="{{ query }}" placeholder="Search teachers" aria-label="Search teachers">
-            <button class="btn btn-outline-primary" type="submit">Search</button>
-            {% if query %}<a class="btn btn-outline-secondary" href="{% url 'teacher_list' %}">Clear</a>{% endif %}
+            <label class="visually-hidden" for="department-filter">Filter by department</label>
+            <select class="form-select" id="department-filter" name="department" aria-label="Filter by department">
+                <option value="">All departments</option>
+                {% for value in departments %}<option value="{{ value }}" {% if department == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+            </select>
+            <label class="visually-hidden" for="specialization-filter">Filter by specialization</label>
+            <select class="form-select" id="specialization-filter" name="specialization" aria-label="Filter by specialization">
+                <option value="">All specializations</option>
+                {% for value in specializations %}<option value="{{ value }}" {% if specialization == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-outline-primary" type="submit">Apply</button>
+            {% if query or department or specialization %}<a class="btn btn-outline-secondary" href="{% url 'teacher_list' %}">Clear</a>{% endif %}
         </form>
         <a class="btn btn-primary text-nowrap" href="{% url 'teacher_create' %}">+ Add teacher</a>
     </div>
@@ -50,7 +60,7 @@
                     {% empty %}
                     <tr>
                         <td class="py-5 text-center text-secondary" colspan="6">
-                            {% if query %}No teachers match "{{ query }}".{% else %}No teacher records yet. Add your first teacher to begin.{% endif %}
+                            {% if query or department or specialization %}No teachers match the current search or filters.{% else %}No teacher records yet. Add your first teacher to begin.{% endif %}
                         </td>
                     </tr>
                     {% endfor %}

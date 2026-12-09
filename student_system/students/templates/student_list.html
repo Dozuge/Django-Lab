@@ -10,11 +10,21 @@
         <p class="text-secondary mb-0">Manage registered student profiles.</p>
     </div> -->
     <div class="d-flex flex-column flex-sm-row gap-2 w-100 justify-content-md-end">
-        <form class="d-flex gap-2" method="get" role="search">
+        <form class="d-flex flex-wrap gap-2" method="get" role="search">
             <label class="visually-hidden" for="student-search">Search students</label>
             <input class="form-control" id="student-search" name="q" type="search" value="{{ query }}" placeholder="Search students" aria-label="Search students">
-            <button class="btn btn-outline-primary" type="submit">Search</button>
-            {% if query %}<a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Clear</a>{% endif %}
+            <label class="visually-hidden" for="course-filter">Filter by course</label>
+            <select class="form-select" id="course-filter" name="course" aria-label="Filter by course">
+                <option value="">All courses</option>
+                {% for value in courses %}<option value="{{ value }}" {% if course == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+            </select>
+            <label class="visually-hidden" for="year-level-filter">Filter by year level</label>
+            <select class="form-select" id="year-level-filter" name="year_level" aria-label="Filter by year level">
+                <option value="">All year levels</option>
+                {% for value, label in year_levels %}<option value="{{ value }}" {% if year_level == value|stringformat:'s' %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-outline-primary" type="submit">Apply</button>
+            {% if query or course or year_level %}<a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Clear</a>{% endif %}
         </form>
         <a class="btn btn-primary text-nowrap" href="{% url 'student_create' %}">+ Add student</a>
     </div>
@@ -57,7 +67,7 @@
                     {% empty %}
                     <tr>
                         <td class="py-5 text-center text-secondary" colspan="6">
-                            {% if query %}No students match "{{ query }}".{% else %}No student records yet. Add your first student to begin.{% endif %}
+                            {% if query or course or year_level %}No students match the current search or filters.{% else %}No student records yet. Add your first student to begin.{% endif %}
                         </td>
                     </tr>
                     {% endfor %}
