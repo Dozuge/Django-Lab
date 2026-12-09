@@ -9,7 +9,15 @@
         <h1 class="h2 fw-bold page-heading mb-1">Student directory</h1>
         <p class="text-secondary mb-0">Manage registered student profiles.</p>
     </div> -->
-    <a class="btn btn-primary" href="{% url 'student_create' %}">+ Add student</a>
+    <div class="d-flex flex-column flex-sm-row gap-2 w-100 justify-content-md-end">
+        <form class="d-flex gap-2" method="get" role="search">
+            <label class="visually-hidden" for="student-search">Search students</label>
+            <input class="form-control" id="student-search" name="q" type="search" value="{{ query }}" placeholder="Search students" aria-label="Search students">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+            {% if query %}<a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Clear</a>{% endif %}
+        </form>
+        <a class="btn btn-primary text-nowrap" href="{% url 'student_create' %}">+ Add student</a>
+    </div>
 </div>
 
 <section class="card">
@@ -49,7 +57,7 @@
                     {% empty %}
                     <tr>
                         <td class="py-5 text-center text-secondary" colspan="6">
-                            No student records yet. Add your first student to begin.
+                            {% if query %}No students match "{{ query }}".{% else %}No student records yet. Add your first student to begin.{% endif %}
                         </td>
                     </tr>
                     {% endfor %}

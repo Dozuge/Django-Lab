@@ -180,3 +180,18 @@ MAILERS = {
 # $env:DB_PASSWORD = "password123"
 # cd .\student_system
 # python manage.py shell
+
+# git status
+# git add student_system/students/templates/
+# git commit -m "Update portal design"
+# git push
+
+# git add .
+# git commit -m "Describe your change here"
+# git push
+
+# cd "C:\Users\Dozuge\Desktop\JDQ Django"
+# .\venv\Scripts\Activate.ps1
+
+# Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+# .\venv\Scripts\Activate.ps1

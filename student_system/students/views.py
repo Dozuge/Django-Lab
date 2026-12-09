@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.db.models import Q
 
 from .forms import StudentForm, TeacherForm
 from .models import Student, Teacher
@@ -9,8 +10,18 @@ def portal_home(request):
 
 
 def student_list(request):
+    query = request.GET.get("q", "").strip()
     students = Student.objects.order_by("last_name", "first_name")
-    return render(request, "student_list.html", {"students": students})
+    if query:
+        students = students.filter(
+            Q(first_name__icontains=query)
+            | Q(middle_name__icontains=query)
+            | Q(last_name__icontains=query)
+            | Q(student_id__icontains=query)
+            | Q(course__icontains=query)
+            | Q(email__icontains=query)
+        )
+    return render(request, "student_list.html", {"students": students, "query": query})
 
 
 def student_create(request):
@@ -39,8 +50,19 @@ def student_delete(request, pk):
 
 
 def teacher_list(request):
+    query = request.GET.get("q", "").strip()
     teachers = Teacher.objects.order_by("last_name", "first_name")
-    return render(request, "teacher_list.html", {"teachers": teachers})
+    if query:
+        teachers = teachers.filter(
+            Q(first_name__icontains=query)
+            | Q(middle_name__icontains=query)
+            | Q(last_name__icontains=query)
+            | Q(teacher_id__icontains=query)
+            | Q(department__icontains=query)
+            | Q(specialization__icontains=query)
+            | Q(email__icontains=query)
+        )
+    return render(request, "teacher_list.html", {"teachers": teachers, "query": query})
 
 
 def teacher_create(request):
